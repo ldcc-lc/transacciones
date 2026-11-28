@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using LDCC.Helper;
 using LDCC.Models.Cuenta.DTO;
 using LDCC.Repository.Interfaces;
+using LDCC.Models.Cuenta.Entity;
 
 namespace LDCC.Repository.Repositories;
 
@@ -14,6 +15,8 @@ public class CuentaRepository : ICuentaRepository
     {
         _databaseManager = databaseManager;
     }
+
+    //CONSULTA OBTENER LISTADO DE CUENTAS CON SALDOS
 
     public async Task<List<SaldoCuentaDto>> ObtenerCuentasConSaldosAsync()
     {
@@ -51,5 +54,46 @@ public class CuentaRepository : ICuentaRepository
         }
 
         return cuentas;
+    }
+
+    // CREAR CUENTA
+    public async Task<Cuenta> CrearCuentaAsync(CrearCuentaRequest request)
+    {
+        var parameters = new List<SqlParameter>
+        {
+            new SqlParameter("@NumeroCuenta", SqlDbType.NVarChar,14){Value=request.NumeroCuenta},
+            new SqlParameter("@TipoCuenta", SqlDbType.Char, 3){Value = request.TipoCuenta},
+            new SqlParameter("@Nombre", SqlDbType.NVarChar, 40){Value = request.Nombre},
+            new SqlParameter("@IdMoneda", SqlDbType.Int){Value = request.IdMoneda}
+        };
+        DataTable dataTable = await _databaseManager.ExecuteStoredProcedureReturningDataAsync("dbo.usp_Cuenta_Crear",parameters);
+
+        if (dataTable.Rows.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "El procedimiento no devolvió la cuenta creada.");
+        }
+
+        DataRow row = dataTable.Rows[0];
+        var cuenta = new Cuenta
+        {
+            Id = Convert.ToInt32(row["Id"]),
+            IdMoneda = Convert.ToInt32(row["IdMoneda"]),
+            NumeroCuenta = Convert.ToString(row["NumeroCuenta"]) ?? string.Empty,
+            TipoCuenta = Convert.ToString(row["TipoCuenta"]) ?? string.Empty,
+            Nombre = Convert.ToString(row["Nombre"]) ?? string.Empty,
+            Saldo = Convert.ToDecimal(row["Saldo"]),
+            CodigoMoneda = Convert.ToString(row["CodigoMoneda"]) ?? string.Empty,
+            NombreMoneda = Convert.ToString(row["NombreMoneda"]) ?? string.Empty,
+            FechaCreacion = Convert.ToDateTime(row["FechaCreacion"])
+        };
+
+        if (row["FechaModificacion"] != DBNull.Value)
+        {
+            cuenta.FechaModificacion =
+                Convert.ToDateTime(row["FechaModificacion"]);
+        }
+
+        return cuenta;
     }
 }

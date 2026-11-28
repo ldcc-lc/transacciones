@@ -22,4 +22,16 @@ public class CuentasController : ControllerBase
         var cuentas = await _cuentaService.ObtenerCuentasConSaldosAsync();
         return Ok(cuentas);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<SaldoCuentaDto>> 
+        CrearCuentaAsync([FromBody] CrearCuentaRequest request)
+    {
+        SaldoCuentaDto cuenta =
+            await _cuentaService.CrearCuentaAsync(request);
+
+        return StatusCode(StatusCodes.Status201Created, cuenta);
+    }
+
+
 }
