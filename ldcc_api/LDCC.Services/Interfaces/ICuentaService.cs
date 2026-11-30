@@ -1,11 +1,14 @@
 ﻿using LDCC.Models.Cuenta.DTO;
+using LDCC.Models.Movimiento.DTO;
 
 
 namespace LDCC.Services.Interfaces;
 
 public interface ICuentaService
 {
-    Task<List<SaldoCuentaDto>> ObtenerCuentasConSaldosAsync();
+    Task<List<CuentaDto>> ObtenerCuentasConSaldosAsync();
 
-    Task<SaldoCuentaDto> CrearCuentaAsync(CrearCuentaRequest request);
+    Task<CuentaDto> CrearCuentaAsync(CrearCuentaRequest request);
+
+    Task<MovimientoDto> InsertarDepositoAsync(DepositoRequest request);
 }

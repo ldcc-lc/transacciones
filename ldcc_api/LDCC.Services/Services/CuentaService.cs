@@ -1,7 +1,11 @@
-﻿using LDCC.Models.Cuenta.DTO;
-using LDCC.Repository.Interfaces;
+﻿using LDCC.Repository.Interfaces;
 using LDCC.Services.Interfaces;
+using LDCC.Models.Movimiento.DTO;
+using LDCC.Models.Cuenta.DTO;
 using LDCC.Models.Cuenta.Entity;
+using LDCC.Models.Movimiento.Entity;
+
+
 
 namespace LDCC.Services.Services;
 
@@ -15,18 +19,39 @@ public class CuentaService : ICuentaService
     }
 
     // Cuentas con saldos
-    public Task<List<SaldoCuentaDto>> ObtenerCuentasConSaldosAsync()
+    public async Task<List<CuentaDto>> ObtenerCuentasConSaldosAsync()
     {
-        return _cuentaRepository.ObtenerCuentasConSaldosAsync();
+        List<Cuenta> cuentas = await _cuentaRepository.ObtenerCuentasConSaldosAsync();
+
+        var cuentasDto = new List<CuentaDto>();
+
+        foreach (Cuenta cuenta in cuentas)
+        {
+            cuentasDto.Add(new CuentaDto
+            {
+                Id = cuenta.Id,
+                IdMoneda = cuenta.IdMoneda,
+                NumeroCuenta = cuenta.NumeroCuenta,
+                TipoCuenta = cuenta.TipoCuenta,
+                Nombre = cuenta.Nombre,
+                Saldo = cuenta.Saldo,
+                CodigoMoneda = cuenta.CodigoMoneda,
+                NombreMoneda = cuenta.NombreMoneda,
+                FechaCreacion = cuenta.FechaCreacion,
+                FechaModificacion = cuenta.FechaModificacion
+            });
+        }
+
+        return cuentasDto;
     }
 
     // Crear Cuenta
 
-    public async Task<SaldoCuentaDto> CrearCuentaAsync(CrearCuentaRequest request)
+    public async Task<CuentaDto> CrearCuentaAsync(CrearCuentaRequest request)
     {
         Cuenta cuenta = await _cuentaRepository.CrearCuentaAsync(request);
 
-        return new SaldoCuentaDto
+        return new CuentaDto
         {
             Id = cuenta.Id,
             IdMoneda = cuenta.IdMoneda,
@@ -38,6 +63,22 @@ public class CuentaService : ICuentaService
             NombreMoneda = cuenta.NombreMoneda,
             FechaCreacion = cuenta.FechaCreacion,
             FechaModificacion = cuenta.FechaModificacion
+        };
+    }
+
+    //Insertar Deposito
+    public async Task<MovimientoDto> InsertarDepositoAsync(DepositoRequest request)
+    {
+        Movimiento DepositoMovimiento = await _cuentaRepository.InsertarDepositoAsync(request);
+
+        return new MovimientoDto
+        {
+            Id = DepositoMovimiento.Id,
+            IdCuenta = DepositoMovimiento.IdCuenta,
+            FechaMovimiento = DepositoMovimiento.FechaMovimiento,
+            TipoMovimiento = DepositoMovimiento.TipoMovimiento.ToString(),
+            Importe = DepositoMovimiento.Importe,
+            FechaModificacion = DepositoMovimiento.FechaModificacion
         };
     }
 }

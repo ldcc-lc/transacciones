@@ -1,6 +1,6 @@
 ﻿namespace LDCC.Models.Cuenta.DTO;
 
-public class SaldoCuentaDto
+public class CuentaDto
 {
     public int Id { get; set; }
     public int IdMoneda { get; set; }

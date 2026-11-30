@@ -1,4 +1,5 @@
 ﻿using LDCC.Models.Cuenta.DTO;
+using LDCC.Models.Movimiento.DTO;
 using LDCC.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ public class CuentasController : ControllerBase
     }
 
     [HttpGet("saldos")]
-    public async Task<ActionResult<List<SaldoCuentaDto>>>
+    public async Task<ActionResult<List<CuentaDto>>>
         ObtenerCuentasConSaldosAsync()
     {
         var cuentas = await _cuentaService.ObtenerCuentasConSaldosAsync();
@@ -24,14 +25,19 @@ public class CuentasController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<SaldoCuentaDto>> 
+    public async Task<ActionResult<CuentaDto>> 
         CrearCuentaAsync([FromBody] CrearCuentaRequest request)
     {
-        SaldoCuentaDto cuenta =
-            await _cuentaService.CrearCuentaAsync(request);
-
+        CuentaDto cuenta = await _cuentaService.CrearCuentaAsync(request);
         return StatusCode(StatusCodes.Status201Created, cuenta);
     }
 
+    [HttpPost("depositar")]
+    public async Task<ActionResult<MovimientoDto>> 
+        InsertarDepositoAsync([FromBody] DepositoRequest request)
+    {
+        MovimientoDto DepositoMovimiento = await _cuentaService.InsertarDepositoAsync(request);
+        return StatusCode(StatusCodes.Status201Created, DepositoMovimiento);
+    }
 
 }
