@@ -40,4 +40,12 @@ public class CuentasController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, DepositoMovimiento);
     }
 
+    [HttpPost("retirar")]
+    public async Task<ActionResult<MovimientoDto>>
+        InsertarRetiroAsync([FromBody] RetiroRequest request)
+    {
+        MovimientoDto RetiroMovimiento = await _cuentaService.InsertarRetiroAsync(request);
+        return StatusCode(StatusCodes.Status201Created, RetiroMovimiento);
+    }
+
 }

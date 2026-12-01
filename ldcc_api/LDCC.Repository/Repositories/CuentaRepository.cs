@@ -135,4 +135,40 @@ public class CuentaRepository : ICuentaRepository
 
         return DepositoMovimiento;
     }
+
+    // INSERTAR RETIRO
+    public async Task<Movimiento> InsertarRetiroAsync(RetiroRequest request)
+    {
+        var parameters = new List<SqlParameter>
+        {
+            new SqlParameter("@IdCuenta", SqlDbType.Int){Value = request.IdCuenta},
+            new SqlParameter("@TipoMovimiento", SqlDbType.Char,1){Value = "D"},
+            new SqlParameter("@Importe", SqlDbType.Decimal){Value = request.Importe}
+        };
+        DataTable dataTable = await _databaseManager.ExecuteStoredProcedureReturningDataAsync("dbo.usp_Cuenta_Retirar", parameters);
+
+        if (dataTable.Rows.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "El procedimiento no devolvio informacion del movimiento realizado.");
+        }
+
+        DataRow row = dataTable.Rows[0];
+        var RetiroMovimiento = new Movimiento
+        {
+            Id = Convert.ToInt32(row["Id"]),
+            IdCuenta = Convert.ToInt32(row["IdCuenta"]),
+            TipoMovimiento = Convert.ToChar(row["TipoMovimiento"]),
+            Importe = Convert.ToDecimal(row["Importe"]),
+            FechaMovimiento = Convert.ToDateTime(row["FechaMovimiento"])
+        };
+
+        if (row["FechaModificacion"] != DBNull.Value)
+        {
+            RetiroMovimiento.FechaModificacion =
+                Convert.ToDateTime(row["FechaModificacion"]);
+        }
+
+        return RetiroMovimiento;
+    }
 }

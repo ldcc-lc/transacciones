@@ -11,4 +11,6 @@ public interface ICuentaService
     Task<CuentaDto> CrearCuentaAsync(CrearCuentaRequest request);
 
     Task<MovimientoDto> InsertarDepositoAsync(DepositoRequest request);
+
+    Task<MovimientoDto> InsertarRetiroAsync(RetiroRequest request);
 }

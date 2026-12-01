@@ -81,4 +81,21 @@ public class CuentaService : ICuentaService
             FechaModificacion = DepositoMovimiento.FechaModificacion
         };
     }
+
+
+    //Insertar Retiro
+    public async Task<MovimientoDto> InsertarRetiroAsync(RetiroRequest request)
+    {
+        Movimiento RetiroMovimiento = await _cuentaRepository.InsertarRetiroAsync(request);
+
+        return new MovimientoDto
+        {
+            Id = RetiroMovimiento.Id,
+            IdCuenta = RetiroMovimiento.IdCuenta,
+            FechaMovimiento = RetiroMovimiento.FechaMovimiento,
+            TipoMovimiento = RetiroMovimiento.TipoMovimiento.ToString(),
+            Importe = RetiroMovimiento.Importe,
+            FechaModificacion = RetiroMovimiento.FechaModificacion
+        };
+    }
 }

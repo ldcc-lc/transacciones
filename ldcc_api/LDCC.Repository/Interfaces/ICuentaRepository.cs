@@ -9,4 +9,5 @@ public interface ICuentaRepository
     Task<List<Cuenta>> ObtenerCuentasConSaldosAsync();
     Task<Cuenta> CrearCuentaAsync(CrearCuentaRequest request);
     Task<Movimiento> InsertarDepositoAsync(DepositoRequest request);
+    Task<Movimiento> InsertarRetiroAsync(RetiroRequest request);
 }

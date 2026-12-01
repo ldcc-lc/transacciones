@@ -39,6 +39,20 @@ BEGIN
 			@TipoMovimiento,
 			@Importe
 		);
+
+		DECLARE @IdMovimiento INT = CONVERT(INT, SCOPE_IDENTITY());
+
+		SELECT
+			    m.PK_ID_MOVIMIENTO_IN AS Id,
+				m.FK_ID_CUENTA_IN AS IdCuenta,
+				m.FECHA_DT AS FechaMovimiento,
+				m.TIPO_CH AS TipoMovimiento,
+				m.IMPORTE_DE AS Importe,
+				m.FECHA_MODIFICACION_DT AS FechaModificacion
+		FROM dbo.MOVIMIENTO AS m
+		WHERE m.PK_ID_MOVIMIENTO_IN = @IdMovimiento;
+
+
 		COMMIT TRANSACTION;
 	END TRY
 	 BEGIN CATCH
