@@ -15,6 +15,17 @@ BEGIN
 	BEGIN TRY
 		BEGIN TRANSACTION;
 
+		--Validaciones
+		IF @Importe IS NULL OR @Importe <= 0
+		BEGIN
+			;THROW 50005, N'El importe debe ser mayor que cero.', 1;
+		END;
+
+		IF @TipoMovimiento IS NULL OR @TipoMovimiento <> 'D'
+		BEGIN
+			;THROW 50007, N'Un depósito debe registrarse como deposito.', 1;
+		END;
+
 		--Actualizar Saldo
 		UPDATE dbo.Cuenta 
 		SET SALDO_DE = SALDO_DE - @Importe,
@@ -23,7 +34,7 @@ BEGIN
 
 		IF @@ROWCOUNT = 0
         BEGIN
-            ;THROW 50004, N'No existe la cuenta indicada.', 1;
+            ;THROW 50008, N'No se pudo realizar el retiro.', 1;
         END;
 
 		--Insertar Movimiento

@@ -1,6 +1,6 @@
-namespace LDCC.Models.Cuenta.DTO;
+namespace LDCC.Models.Movimiento.DTO;
 
-public class DepositoRequest
+public class RetiroRequest
 {
     public int IdCuenta { get; set; }
     public decimal Importe { get; set; }

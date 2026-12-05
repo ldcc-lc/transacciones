@@ -15,7 +15,8 @@ BEGIN
 		c.NRO_CUENTA_VC as Cuenta,
 		m.TIPO_CH as TipoMovimiento,
 		m.IMPORTE_DE as Importe,
-		m.FECHA_DT as FechaMovimiento
+		m.FECHA_DT as FechaMovimiento,
+		m.FECHA_MODIFICACION_DT AS FechaModificacion
 	FROM dbo.MOVIMIENTO as m 
 		INNER JOIN dbo.CUENTA as c 
 		ON m.FK_ID_CUENTA_IN = c.PK_ID_CUENTA_IN 
